@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefing · CB Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: silenciosa, elegante, minimalista
+   IDEA: papel timbrado de consultório: cabeçalho marrom, folha off-white, linhas de escrita
+   PICTURE: o próprio formulário, perguntas como linhas finas para escrever
+   COLOUR and TYPE: marrom #2E1E19, off-white #FAF8F4, linha #E4DCD2, dourado discreto #B39566 · Cormorant (títulos) + Poppins (perguntas e texto)
+   LAYOUT: cabeçalho marrom de ponta a ponta, coluna única de 600px, muito ar entre perguntas */
+:root{color-scheme:light;--bg:#FAF8F4;--brown:#2E1E19;--ink:#2E1E19;--soft:#8A7C74;--line:#E4DCD2;--gold:#B39566;--paper:#F3EEE8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:40px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.75 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.progress{position:fixed;top:0;left:0;right:0;z-index:5;height:2px}
+.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s ease}
+header.band{background:var(--brown);color:#F4EFE8;padding:clamp(48px,9vw,120px) max(6vw,22px) clamp(52px,8vw,104px)}
+.wrap{max-width:600px;margin:0 auto}
+.brand{font:300 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,239,232,.6);margin:0 0 clamp(40px,7vw,72px)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(46px,8vw,72px);line-height:1;margin:0 0 10px;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.lede{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(21px,3vw,25px);line-height:1.3;margin:0 0 36px;color:rgba(244,239,232,.78)}
+.intro p.tx{margin:0 0 14px;max-width:52ch;color:rgba(244,239,232,.82);font-size:15px}
+.rule{width:40px;height:1px;background:var(--gold);margin:0 0 30px;border:0}
+main{padding:clamp(48px,8vw,96px) max(6vw,22px) 24px}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12px;margin:0 0 clamp(56px,9vw,96px)}
+.toc a{color:var(--soft);text-decoration:none;transition:color .2s}
+.toc a:hover{color:var(--ink)}
+section{margin:0 0 clamp(72px,11vw,120px)}
+.sec-k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:400}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(32px,5vw,42px);line-height:1.05;margin:0 0 10px}
+.sec-d{color:var(--soft);font-size:14px;margin:0 0 44px;max-width:48ch}
+.q{margin:0 0 44px}
+.q label.t,.q legend{display:block;font:400 15px/1.6 Poppins,system-ui,sans-serif;color:var(--ink);margin:0 0 6px;padding:0}
+.q .h{display:block;font-size:13px;color:var(--soft);margin:0 0 4px}
+.req{color:var(--gold)}
+fieldset{border:0;margin:0;padding:0}
+textarea,input[type=text]{width:100%;font:300 15px/1.7 Poppins,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;transition:border-color .25s;resize:vertical}
+textarea{min-height:44px;field-sizing:content;resize:none}
+textarea:focus,input:focus{outline:none;border-bottom-color:var(--ink)}
+textarea::placeholder,input::placeholder{color:#C3B8AE}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);transition:all .2s}
+.chips label:hover span{border-color:var(--soft)}
+.chips input:checked+span{background:var(--brown);border-color:var(--brown);color:#F4EFE8}
+.chips input:focus-visible+span{outline:1px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:0;margin-top:8px}
+.opts label{display:flex;gap:14px;align-items:center;min-height:48px;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.opts input{appearance:none;width:16px;height:16px;border:1px solid var(--soft);border-radius:50%;flex:none;margin:0;display:grid;place-content:center}
+.opts input:checked{border-color:var(--brown)}
+.opts input:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brown)}
+.opts input:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.end{padding:0 max(6vw,22px) clamp(64px,10vw,112px)}
+.end .wrap{border-top:1px solid var(--line);padding-top:clamp(48px,7vw,72px)}
+.end h2{margin-bottom:10px}
+.end p{margin:0 0 30px;color:var(--soft);max-width:48ch}
+button{font:400 12px Poppins,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;min-height:52px;padding:0 40px;border-radius:0;border:1px solid var(--brown);background:var(--brown);color:#F4EFE8;cursor:pointer;transition:background .25s,color .25s}
+button:hover{background:transparent;color:var(--brown)}
+button.ghost{background:transparent;color:var(--brown)}
+button.ghost:hover{background:var(--brown);color:#F4EFE8}
+button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+button:disabled{opacity:.6;cursor:default}
+.saved{font-size:12px;color:var(--soft);margin-left:18px}
+.err{color:#8A3B2A;font-size:13px;margin:16px 0 0;display:none}
+.done{display:none;min-height:100vh;background:var(--brown);color:#F4EFE8;padding:clamp(72px,14vw,160px) max(6vw,22px);text-align:center}
+.done h2{font-size:clamp(44px,8vw,64px);font-weight:300;margin-bottom:16px}
+.done p{max-width:42ch;margin:0 auto 24px;color:rgba(244,239,232,.78)}
+.fallback{display:none;margin-top:36px;text-align:left}
+.fallback textarea{min-height:220px;font-size:13px;color:#F4EFE8;border:1px solid rgba(244,239,232,.25);padding:12px}
+.fallback button{background:transparent;border-color:rgba(244,239,232,.6);color:#F4EFE8}
+footer{text-align:center;font:300 11px/1 Poppins,system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);padding:0 20px 48px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){button{width:100%}.saved{display:block;margin:14px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i id="bar" style="width: 0px;"></i></div>
+
+<header class="band">
+  <div class="wrap intro">
+    <p class="brand">Carolina Barbosa · CB Agency</p>
+    <h1>Olá, <em>Dra.</em></h1>
+    <p class="lede">Seja muito bem-vinda.</p>
+    <hr class="rule">
+    <p class="tx">Este é o nosso briefing, o ponto de partida da estratégia que vamos construir para o seu posicionamento.</p>
+    <p class="tx">Responda com calma, no seu tempo e com o máximo de detalhes. Não existe resposta certa: quanto mais eu entender a forma como você pensa, atende e enxerga o seu trabalho, mais precisa será a sua comunicação.</p>
+    <p class="tx" style="color:rgba(244,239,232,.55);font-size:13px;margin-top:24px">Suas respostas ficam salvas neste navegador enquanto você escreve, então pode responder em mais de um momento.</p>
+  </div>
+</header>
+
+<form id="f" method="POST" novalidate="">
+<input type="hidden" name="_subject" value="Novo briefing recebido · CB Agency">
+<input type="hidden" name="_template" value="box">
+<input type="hidden" name="_captcha" value="false">
+<p class="hp"><label>Não preencha: <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+<main>
+  <div class="wrap">
+    <nav class="toc" id="toc" aria-label="Partes do briefing"><a href="#parte-1">Identificação</a><a href="#parte-2">Momento atual</a><a href="#parte-3">Tratamentos</a><a href="#parte-4">Pacientes</a><a href="#parte-5">Experiência de atendimento</a><a href="#parte-6">Visão clínica e convicções</a><a href="#parte-7">Posicionamento e comunicação</a><a href="#parte-8">Identidade visual</a></nav>
+    <div id="sections"><section id="parte-1">
+ <p class="sec-k">Parte 1 de 8</p><h2>Identificação</h2><p class="sec-d">Para começarmos, me conte quem você é.</p>
+ <div class="q"><label class="t" for="q1">Qual é o nome e a especialidade da sua marca? <span class="req">*</span></label><span class="h">Ex.: Dra. Ana Lima · Harmonização facial</span><input type="text" placeholder="Escreva aqui…" id="q1" name="Qual é o nome e a especialidade da sua marca?" required=""></div><div class="q"><label class="t" for="q2">Qual perfil será trabalhado? <span class="req">*</span></label><span class="h">Deixe aqui o @ do Instagram.</span><input type="text" placeholder="Escreva aqui…" id="q2" name="Qual perfil será trabalhado?" required=""></div>
+</section><section id="parte-2">
+ <p class="sec-k">Parte 2 de 8</p><h2>Momento atual</h2><p class="sec-d">Onde você está hoje e o que espera desta parceria.</p>
+ <div class="q"><label class="t" for="q3">Qual é a sua maior insatisfação com a comunicação atual?</label><textarea id="q3" name="Qual é a sua maior insatisfação com a comunicação atual?" rows="1" placeholder="Escreva aqui…"></textarea></div><fieldset class="q"><legend>Hoje, qual é a sua prioridade?</legend><div class="opts"><label><input type="radio" name="Hoje, qual é a sua prioridade?" value="Aumentar o número de pacientes">Aumentar o número de pacientes</label><label><input type="radio" name="Hoje, qual é a sua prioridade?" value="Aumentar o ticket médio">Aumentar o ticket médio</label><label><input type="radio" name="Hoje, qual é a sua prioridade?" value="Melhorar a qualidade dos atendimentos que recebo">Melhorar a qualidade dos atendimentos que recebo</label></div></fieldset><div class="q"><label class="t" for="q5">De onde vem a maioria das suas pacientes atualmente?</label><textarea id="q5" name="De onde vem a maioria das suas pacientes atualmente?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q6">Qual o seu objetivo ao contratar os meus serviços?</label><textarea id="q6" name="Qual o seu objetivo ao contratar os meus serviços?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-3">
+ <p class="sec-k">Parte 3 de 8</p><h2>Tratamentos</h2><p class="sec-d">O que você realiza hoje e para onde quer direcionar o seu trabalho.</p>
+ <div class="q"><label class="t" for="q7">Quais são os procedimentos que você mais realiza atualmente?</label><textarea id="q7" name="Quais são os procedimentos que você mais realiza atualmente?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q8">Qual tratamento representa melhor o seu trabalho hoje?</label><textarea id="q8" name="Qual tratamento representa melhor o seu trabalho hoje?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q9">Se, daqui a seis meses, a maioria das pacientes chegasse ao seu consultório procurando um tratamento específico, qual você gostaria que fosse?</label><textarea id="q9" name="Se, daqui a seis meses, a maioria das pacientes chegasse ao seu consultório procurando um tratamento específico, qual você gostaria que fosse?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q10">Você possui algum protocolo próprio ou uma forma particular de associar tratamentos?</label><textarea id="q10" name="Você possui algum protocolo próprio ou uma forma particular de associar tratamentos?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q11">Suas pacientes chegam solicitando procedimentos específicos ou querendo saber o que você indicaria para elas?</label><textarea id="q11" name="Suas pacientes chegam solicitando procedimentos específicos ou querendo saber o que você indicaria para elas?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-4">
+ <p class="sec-k">Parte 4 de 8</p><h2>Pacientes</h2><p class="sec-d">Quem você atende, quem deseja atrair e como elas pensam.</p>
+ <div class="q"><label class="t" for="q12">Como são as pacientes que você mais gosta de atender?</label><textarea id="q12" name="Como são as pacientes que você mais gosta de atender?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q13">Qual é a faixa etária predominante dessas pacientes?</label><input type="text" placeholder="Escreva aqui…" id="q13" name="Qual é a faixa etária predominante dessas pacientes?"></div><div class="q"><label class="t" for="q14">Existe diferença entre as pacientes que você atende hoje e aquelas que gostaria de atrair?</label><textarea id="q14" name="Existe diferença entre as pacientes que você atende hoje e aquelas que gostaria de atrair?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q15">Existe algum perfil de paciente que você não deseja mais atrair?</label><textarea id="q15" name="Existe algum perfil de paciente que você não deseja mais atrair?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q16">Quais são as queixas que você mais escuta durante as avaliações?</label><textarea id="q16" name="Quais são as queixas que você mais escuta durante as avaliações?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q17">Quais palavras elas utilizam para descrever o que as incomoda no rosto?</label><textarea id="q17" name="Quais palavras elas utilizam para descrever o que as incomoda no rosto?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q18">O que elas mais desejam sentir ou perceber depois de um tratamento?</label><textarea id="q18" name="O que elas mais desejam sentir ou perceber depois de um tratamento?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q19">Quais são os maiores medos delas em relação à harmonização facial?</label><textarea id="q19" name="Quais são os maiores medos delas em relação à harmonização facial?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q20">Quais objeções costumam surgir antes de fechar um tratamento?</label><textarea id="q20" name="Quais objeções costumam surgir antes de fechar um tratamento?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q21">O que você percebe que suas melhores pacientes valorizam no seu trabalho?</label><textarea id="q21" name="O que você percebe que suas melhores pacientes valorizam no seu trabalho?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q22">O que suas pacientes costumam elogiar espontaneamente depois do atendimento?</label><textarea id="q22" name="O que suas pacientes costumam elogiar espontaneamente depois do atendimento?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-5">
+ <p class="sec-k">Parte 5 de 8</p><h2>Experiência de atendimento</h2><p class="sec-d">O caminho da paciente com você, do primeiro contato ao pós.</p>
+ <div class="q"><label class="t" for="q23">O que acontece desde o primeiro contato até a finalização do tratamento?</label><span class="h">Conte também como funciona a primeira avaliação.</span><textarea id="q23" name="O que acontece desde o primeiro contato até a finalização do tratamento?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q24">Como você apresenta um planejamento facial para a paciente?</label><textarea id="q24" name="Como você apresenta um planejamento facial para a paciente?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q25">O que existe na sua experiência de atendimento que você considera especial?</label><textarea id="q25" name="O que existe na sua experiência de atendimento que você considera especial?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q26">Como funciona o acompanhamento após os procedimentos?</label><textarea id="q26" name="Como funciona o acompanhamento após os procedimentos?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q27">Em qual etapa você percebe que mais perde potenciais pacientes?</label><textarea id="q27" name="Em qual etapa você percebe que mais perde potenciais pacientes?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-6">
+ <p class="sec-k">Parte 6 de 8</p><h2>Visão clínica e convicções</h2><p class="sec-d">A sua forma de pensar. É daqui que nasce um posicionamento que ninguém consegue copiar.</p>
+ <div class="q"><label class="t" for="q28">O que você considera um rosto bonito e harmonioso?</label><textarea id="q28" name="O que você considera um rosto bonito e harmonioso?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q29">O que caracteriza um bom resultado de harmonização facial para você?</label><textarea id="q29" name="O que caracteriza um bom resultado de harmonização facial para você?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q30">O que você observa primeiro quando avalia o rosto de uma paciente?</label><textarea id="q30" name="O que você observa primeiro quando avalia o rosto de uma paciente?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q31">Quais critérios você utiliza para decidir quais regiões tratar e quais preservar?</label><textarea id="q31" name="Quais critérios você utiliza para decidir quais regiões tratar e quais preservar?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q32">O que você faz questão de respeitar em todos os seus planejamentos?</label><textarea id="q32" name="O que você faz questão de respeitar em todos os seus planejamentos?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q33">Com quais práticas ou tendências da harmonização facial você não concorda?</label><textarea id="q33" name="Com quais práticas ou tendências da harmonização facial você não concorda?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q34">Existe algum procedimento que você evita indicar em determinadas situações? Por quê?</label><textarea id="q34" name="Existe algum procedimento que você evita indicar em determinadas situações? Por quê?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q35">O que você gostaria que as pacientes entendessem melhor sobre harmonização facial?</label><textarea id="q35" name="O que você gostaria que as pacientes entendessem melhor sobre harmonização facial?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q36">Quais assuntos você defenderia com convicção em uma conversa com outras profissionais da área?</label><textarea id="q36" name="Quais assuntos você defenderia com convicção em uma conversa com outras profissionais da área?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q37">O que mudou na sua forma de avaliar e tratar pacientes desde que começou na profissão?</label><textarea id="q37" name="O que mudou na sua forma de avaliar e tratar pacientes desde que começou na profissão?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q38">Quais são os casos clínicos dos quais você mais se orgulha e por quê?</label><textarea id="q38" name="Quais são os casos clínicos dos quais você mais se orgulha e por quê?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q39">O que você acredita que diferencia a sua maneira de conduzir um tratamento?</label><textarea id="q39" name="O que você acredita que diferencia a sua maneira de conduzir um tratamento?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-7">
+ <p class="sec-k">Parte 7 de 8</p><h2>Posicionamento e comunicação</h2><p class="sec-d">Como você quer ser vista, lembrada e reconhecida.</p>
+ <div class="q"><label class="t" for="q40">Como você gostaria de ser descrita por uma paciente que acabou de conhecer seu trabalho?</label><textarea id="q40" name="Como você gostaria de ser descrita por uma paciente que acabou de conhecer seu trabalho?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q41">Pelo que você gostaria de ser lembrada na sua cidade?</label><textarea id="q41" name="Pelo que você gostaria de ser lembrada na sua cidade?" rows="1" placeholder="Escreva aqui…"></textarea></div><fieldset class="q"><legend>Se a sua marca fosse uma pessoa, como ela seria?</legend><span class="h">Escolha quantas opções quiser.</span><div class="chips"><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Moderna"><span>Moderna</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Elegante"><span>Elegante</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Extrovertida"><span>Extrovertida</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Discreta"><span>Discreta</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Alegre"><span>Alegre</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Brincalhona"><span>Brincalhona</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Conservadora"><span>Conservadora</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Nerd"><span>Nerd</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Delicada"><span>Delicada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Sensível"><span>Sensível</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Madura"><span>Madura</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Aventureira"><span>Aventureira</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Tradicional"><span>Tradicional</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Séria"><span>Séria</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Artística"><span>Artística</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Reservada"><span>Reservada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Modesta"><span>Modesta</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Esperta"><span>Esperta</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Deslumbrante"><span>Deslumbrante</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Atual"><span>Atual</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Padronizada"><span>Padronizada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Inocente"><span>Inocente</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Livre"><span>Livre</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Estável"><span>Estável</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Sutil"><span>Sutil</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Básica"><span>Básica</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Simples"><span>Simples</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Radical"><span>Radical</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Cotidiana"><span>Cotidiana</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Multifacetada"><span>Multifacetada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Refinada"><span>Refinada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Leve"><span>Leve</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Calma"><span>Calma</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Líder"><span>Líder</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Energética"><span>Energética</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Ousada"><span>Ousada</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Formal"><span>Formal</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Exclusiva"><span>Exclusiva</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Acessível"><span>Acessível</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Divertida"><span>Divertida</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Tranquila"><span>Tranquila</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Mente aberta"><span>Mente aberta</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Profissional"><span>Profissional</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Diferente"><span>Diferente</span></label><label><input type="checkbox" name="Se a sua marca fosse uma pessoa, como ela seria?" value="Confiável"><span>Confiável</span></label></div></fieldset><div class="q"><label class="t" for="q43">Quais três características você deseja transmitir através da sua comunicação?</label><textarea id="q43" name="Quais três características você deseja transmitir através da sua comunicação?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q44">Qual é o tom de voz da sua marca?</label><span class="h">Ex.: formal, acolhedor, técnico, inspirador.</span><textarea id="q44" name="Qual é o tom de voz da sua marca?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q45">Tem alguma frase, expressão ou palavra que aparece muito na sua fala?</label><textarea id="q45" name="Tem alguma frase, expressão ou palavra que aparece muito na sua fala?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q46">Você considera que sua comunicação atual representa o nível profissional que alcançou?</label><textarea id="q46" name="Você considera que sua comunicação atual representa o nível profissional que alcançou?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q47">O que você sente que seu Instagram ainda não consegue mostrar sobre você?</label><textarea id="q47" name="O que você sente que seu Instagram ainda não consegue mostrar sobre você?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q48">Quais aspectos da sua personalidade gostaria de trazer mais para o perfil?</label><textarea id="q48" name="Quais aspectos da sua personalidade gostaria de trazer mais para o perfil?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q49">Quais partes da sua rotina pessoal se sente confortável em compartilhar?</label><textarea id="q49" name="Quais partes da sua rotina pessoal se sente confortável em compartilhar?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q50">Há temas que você não gostaria de abordar no perfil?</label><textarea id="q50" name="Há temas que você não gostaria de abordar no perfil?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q51">Tem alguma história ligada à sua profissão que você gosta de contar?</label><textarea id="q51" name="Tem alguma história ligada à sua profissão que você gosta de contar?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q52">Quais profissionais você admira pela maneira como se posicionam e o que admira nelas?</label><textarea id="q52" name="Quais profissionais você admira pela maneira como se posicionam e o que admira nelas?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q53">Quem são as suas concorrentes?</label><span class="h">Deixe o @ e, se achar necessário, descreva.</span><textarea id="q53" name="Quem são as suas concorrentes?" rows="1" placeholder="Escreva aqui…"></textarea></div>
+</section><section id="parte-8">
+ <p class="sec-k">Parte 8 de 8</p><h2>Identidade visual</h2><p class="sec-d">Para que a estética traduza o seu posicionamento.</p>
+ <div class="q"><label class="t" for="q54">Existe algum estilo de comunicação ou estética com o qual você não se identifica?</label><textarea id="q54" name="Existe algum estilo de comunicação ou estética com o qual você não se identifica?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q55">Quando o assunto é design e identidade visual, o que gostaria e o que não gostaria de ver?</label><textarea id="q55" name="Quando o assunto é design e identidade visual, o que gostaria e o que não gostaria de ver?" rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q56">Cite perfis que te atraem visualmente.</label><textarea id="q56" name="Cite perfis que te atraem visualmente." rows="1" placeholder="Escreva aqui…"></textarea></div><div class="q"><label class="t" for="q57">Você já tem uma identidade visual definida?</label><span class="h">Se sim, envie o link do arquivo.</span><input type="text" placeholder="Escreva aqui…" id="q57" name="Você já tem uma identidade visual definida?"></div><div class="q"><label class="t" for="q58">Caso tenha fotos profissionais, envie o link do Drive.</label><input type="text" placeholder="Escreva aqui…" id="q58" name="Caso tenha fotos profissionais, envie o link do Drive."></div>
+</section></div>
+  </div>
+</main>
+<div class="end">
+  <div class="wrap">
+    <h2 class="serif">Tudo pronto?</h2>
+    <p>Revise o que quiser antes de enviar. Depois do envio, eu leio tudo com atenção e retorno com os próximos passos.</p>
+    <button type="submit" id="send">Enviar briefing</button><span class="saved" id="saved"></span>
+    <p class="err" id="err"></p>
+  </div>
+</div>
+</form>
+
+<div class="done" id="done">
+  <div class="wrap">
+    <h2 class="serif">Obrigada, <em style="color:var(--gold)">Dra.</em></h2><hr class="rule" style="margin:0 auto 28px">
+    <p>Seu briefing foi recebido. Agora é comigo: vou estudar cada resposta e em breve retorno com os próximos passos.</p>
+    <div class="fallback" id="fallback">
+      <p>Não foi possível enviar automaticamente por aqui. Copie suas respostas abaixo e me envie pelo WhatsApp:</p>
+      <textarea id="dump" readonly=""></textarea>
+      <p style="margin-top:14px"><button type="button" class="ghost" id="copy">Copiar respostas</button><span class="saved" id="copied"></span></p>
+    </div>
+  </div>
+</div>
+
+<footer id="ft">Carolina Barbosa · CB Agency</footer>
+
+<script>
+{
+const ADJ="Moderna,Elegante,Extrovertida,Discreta,Alegre,Brincalhona,Conservadora,Nerd,Delicada,Sensível,Madura,Aventureira,Tradicional,Séria,Artística,Reservada,Modesta,Esperta,Deslumbrante,Atual,Padronizada,Inocente,Livre,Estável,Sutil,Básica,Simples,Radical,Cotidiana,Multifacetada,Refinada,Leve,Calma,Líder,Energética,Ousada,Formal,Exclusiva,Acessível,Divertida,Tranquila,Mente aberta,Profissional,Diferente,Confiável".split(",");
+const S=[
+ {t:"Identificação",d:"Para começarmos, me conte quem você é.",q:[
+  {t:"Qual é o nome e a especialidade da sua marca?",h:"Ex.: Dra. Ana Lima · Harmonização facial",k:"s",r:1},
+  {t:"Qual perfil será trabalhado?",h:"Deixe aqui o @ do Instagram.",k:"s",r:1}]},
+ {t:"Momento atual",d:"Onde você está hoje e o que espera desta parceria.",q:[
+  {t:"Qual é a sua maior insatisfação com a comunicação atual?"},
+  {t:"Hoje, qual é a sua prioridade?",k:"r",o:["Aumentar o número de pacientes","Aumentar o ticket médio","Melhorar a qualidade dos atendimentos que recebo"]},
+  {t:"De onde vem a maioria das suas pacientes atualmente?"},
+  {t:"Qual o seu objetivo ao contratar os meus serviços?"}]},
+ {t:"Tratamentos",d:"O que você realiza hoje e para onde quer direcionar o seu trabalho.",q:[
+  {t:"Quais são os procedimentos que você mais realiza atualmente?"},
+  {t:"Qual tratamento representa melhor o seu trabalho hoje?"},
+  {t:"Se, daqui a seis meses, a maioria das pacientes chegasse ao seu consultório procurando um tratamento específico, qual você gostaria que fosse?"},
+  {t:"Você possui algum protocolo próprio ou uma forma particular de associar tratamentos?"},
+  {t:"Suas pacientes chegam solicitando procedimentos específicos ou querendo saber o que você indicaria para elas?"}]},
+ {t:"Pacientes",d:"Quem você atende, quem deseja atrair e como elas pensam.",q:[
+  {t:"Como são as pacientes que você mais gosta de atender?"},
+  {t:"Qual é a faixa etária predominante dessas pacientes?",k:"s"},
+  {t:"Existe diferença entre as pacientes que você atende hoje e aquelas que gostaria de atrair?"},
+  {t:"Existe algum perfil de paciente que você não deseja mais atrair?"},
+  {t:"Quais são as queixas que você mais escuta durante as avaliações?"},
+  {t:"Quais palavras elas utilizam para descrever o que as incomoda no rosto?"},
+  {t:"O que elas mais desejam sentir ou perceber depois de um tratamento?"},
+  {t:"Quais são os maiores medos delas em relação à harmonização facial?"},
+  {t:"Quais objeções costumam surgir antes de fechar um tratamento?"},
+  {t:"O que você percebe que suas melhores pacientes valorizam no seu trabalho?"},
+  {t:"O que suas pacientes costumam elogiar espontaneamente depois do atendimento?"}]},
+ {t:"Experiência de atendimento",d:"O caminho da paciente com você, do primeiro contato ao pós.",q:[
+  {t:"O que acontece desde o primeiro contato até a finalização do tratamento?",h:"Conte também como funciona a primeira avaliação."},
+  {t:"Como você apresenta um planejamento facial para a paciente?"},
+  {t:"O que existe na sua experiência de atendimento que você considera especial?"},
+  {t:"Como funciona o acompanhamento após os procedimentos?"},
+  {t:"Em qual etapa você percebe que mais perde potenciais pacientes?"}]},
+ {t:"Visão clínica e convicções",d:"A sua forma de pensar. É daqui que nasce um posicionamento que ninguém consegue copiar.",q:[
+  {t:"O que você considera um rosto bonito e harmonioso?"},
+  {t:"O que caracteriza um bom resultado de harmonização facial para você?"},
+  {t:"O que você observa primeiro quando avalia o rosto de uma paciente?"},
+  {t:"Quais critérios você utiliza para decidir quais regiões tratar e quais preservar?"},
+  {t:"O que você faz questão de respeitar em todos os seus planejamentos?"},
+  {t:"Com quais práticas ou tendências da harmonização facial você não concorda?"},
+  {t:"Existe algum procedimento que você evita indicar em determinadas situações? Por quê?"},
+  {t:"O que você gostaria que as pacientes entendessem melhor sobre harmonização facial?"},
+  {t:"Quais assuntos você defenderia com convicção em uma conversa com outras profissionais da área?"},
+  {t:"O que mudou na sua forma de avaliar e tratar pacientes desde que começou na profissão?"},
+  {t:"Quais são os casos clínicos dos quais você mais se orgulha e por quê?"},
+  {t:"O que você acredita que diferencia a sua maneira de conduzir um tratamento?"}]},
+ {t:"Posicionamento e comunicação",d:"Como você quer ser vista, lembrada e reconhecida.",q:[
+  {t:"Como você gostaria de ser descrita por uma paciente que acabou de conhecer seu trabalho?"},
+  {t:"Pelo que você gostaria de ser lembrada na sua cidade?"},
+  {t:"Se a sua marca fosse uma pessoa, como ela seria?",h:"Escolha quantas opções quiser.",k:"c",o:ADJ},
+  {t:"Quais três características você deseja transmitir através da sua comunicação?"},
+  {t:"Qual é o tom de voz da sua marca?",h:"Ex.: formal, acolhedor, técnico, inspirador."},
+  {t:"Tem alguma frase, expressão ou palavra que aparece muito na sua fala?"},
+  {t:"Você considera que sua comunicação atual representa o nível profissional que alcançou?"},
+  {t:"O que você sente que seu Instagram ainda não consegue mostrar sobre você?"},
+  {t:"Quais aspectos da sua personalidade gostaria de trazer mais para o perfil?"},
+  {t:"Quais partes da sua rotina pessoal se sente confortável em compartilhar?"},
+  {t:"Há temas que você não gostaria de abordar no perfil?"},
+  {t:"Tem alguma história ligada à sua profissão que você gosta de contar?"},
+  {t:"Quais profissionais você admira pela maneira como se posicionam e o que admira nelas?"},
+  {t:"Quem são as suas concorrentes?",h:"Deixe o @ e, se achar necessário, descreva."}]},
+ {t:"Identidade visual",d:"Para que a estética traduza o seu posicionamento.",q:[
+  {t:"Existe algum estilo de comunicação ou estética com o qual você não se identifica?"},
+  {t:"Quando o assunto é design e identidade visual, o que gostaria e o que não gostaria de ver?"},
+  {t:"Cite perfis que te atraem visualmente."},
+  {t:"Você já tem uma identidade visual definida?",h:"Se sim, envie o link do arquivo.",k:"s"},
+  {t:"Caso tenha fotos profissionais, envie o link do Drive.",k:"s"}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let n=0;
+if(!document.getElementById("sections").children.length){document.getElementById("sections").innerHTML=S.map((s,i)=>`<section id="parte-${i+1}">
+ <p class="sec-k">Parte ${i+1} de ${S.length}</p><h2>${esc(s.t)}</h2><p class="sec-d">${esc(s.d)}</p>
+ ${s.q.map(q=>{n++;const id="q"+n,nm=esc(q.t),hint=q.h?`<span class="h">${esc(q.h)}</span>`:"",star=q.r?' <span class="req">*</span>':"";
+  if(q.k==="r"||q.k==="c"){const ty=q.k==="r"?"radio":"checkbox";
+   const body=q.k==="c"?`<div class="chips">${q.o.map(o=>`<label><input type="checkbox" name="${nm}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</div>`
+     :`<div class="opts">${q.o.map(o=>`<label><input type="radio" name="${nm}" value="${esc(o)}">${esc(o)}</label>`).join("")}</div>`;
+   return `<fieldset class="q"><legend>${esc(q.t)}${star}</legend>${hint}${body}</fieldset>`}
+  const f=q.k==="s"?`<input type="text" placeholder="Escreva aqui…" id="${id}" name="${nm}"${q.r?" required":""}>`:`<textarea id="${id}" name="${nm}" rows="1" placeholder="Escreva aqui…"></textarea>`;
+  return `<div class="q"><label class="t" for="${id}">${esc(q.t)}${star}</label>${hint}${f}</div>`}).join("")}
+</section>`).join("");
+document.getElementById("toc").innerHTML=S.map((s,i)=>`<a href="#parte-${i+1}">${esc(s.t)}</a>`).join("");}
+
+const form=document.getElementById("f"),bar=document.getElementById("bar"),saved=document.getElementById("saved"),KEY="cb-briefing-dra";
+const names=[...new Set([...form.elements].map(e=>e.name).filter(x=>x&&!x.startsWith("_")))];
+function answers(){const fd=new FormData(form);return names.map(k=>[k,fd.getAll(k).filter(Boolean).join(", ")])}
+function progress(){const a=answers();const done=a.filter(x=>x[1].trim()).length;bar.style.width=(done/a.length*100)+"%";return a}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(progress()));saved.textContent="Rascunho salvo neste navegador"}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||"[]");for(const [k,v] of d){const els=form.querySelectorAll(`[name="${CSS.escape(k)}"]`);
+ els.forEach(el=>{if(el.type==="checkbox"||el.type==="radio")el.checked=v.split(", ").includes(el.value);else el.value=v})}}catch(e){}
+const grow=el=>{if(CSS.supports("field-sizing","content"))return;el.style.height="auto";el.style.height=el.scrollHeight+"px"};
+form.querySelectorAll("textarea").forEach(grow);
+form.addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA")grow(e.target)});
+progress();
+let t;form.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(store,500)});
+form.addEventListener("change",store);
+
+function finish(ok){form.style.display="none";document.querySelector("header").style.display="none";
+ const d=document.getElementById("done");d.style.display="block";
+ if(!ok){document.getElementById("fallback").style.display="block";
+  document.getElementById("dump").value=answers().map(([k,v])=>`${k}\n${v||"—"}`).join("\n\n")}
+ bar.style.width="100%";document.getElementById("ft").style.display="none";window.scrollTo(0,0)}
+form.addEventListener("submit",async e=>{e.preventDefault();const err=document.getElementById("err");err.style.display="none";
+ const req=[...form.querySelectorAll("[required]")].find(x=>!x.value.trim());
+ if(req){err.textContent="Preencha os campos marcados com * para enviar.";err.style.display="block";req.focus();return}
+ const btn=document.getElementById("send");btn.disabled=true;btn.textContent="Enviando…";
+ try{const fd=new FormData(form),body=new FormData();
+  for(const k of new Set(fd.keys()))body.append(k,fd.getAll(k).filter(Boolean).join(", ")||"—");
+  const r=await fetch("https://formsubmit.co/ajax/carolbarbosa671@gmail.com",{method:"POST",headers:{Accept:"application/json"},body});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw 0;try{localStorage.removeItem(KEY)}catch(x){}finish(true)}
+ catch(x){finish(false)}});
+document.getElementById("copy").addEventListener("click",async()=>{const c=document.getElementById("copied");
+ try{await navigator.clipboard.writeText(document.getElementById("dump").value);c.textContent="Copiado"}
+ catch(x){document.getElementById("dump").select();c.textContent="Selecionado: use Ctrl+C"}});
+}
+</script>
+
+
+</body></html>
