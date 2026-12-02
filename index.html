@@ -265,7 +265,7 @@ form.addEventListener("submit",async e=>{e.preventDefault();const err=document.g
  const btn=document.getElementById("send");btn.disabled=true;btn.textContent="Enviando…";
  try{const fd=new FormData(form),body=new FormData();
   for(const k of new Set(fd.keys()))body.append(k,fd.getAll(k).filter(Boolean).join(", ")||"—");
-  const r=await fetch("https://formsubmit.co/ajax/carolbarbosa671@gmail.com",{method:"POST",headers:{Accept:"application/json"},body});
+  const r=await fetch("https://formsubmit.co/ajax/carolbarbosa671@gmail.com",{method:"POST",headers:{Accept:"application/json"},body,signal:AbortSignal.timeout(25000)});
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=="true")throw 0;try{localStorage.removeItem(KEY)}catch(x){}finish(true)}
  catch(x){finish(false)}});
 document.getElementById("copy").addEventListener("click",async()=>{const c=document.getElementById("copied");
